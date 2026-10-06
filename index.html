@@ -164,6 +164,11 @@
           <span class="skill-tag">SSO Concepts</span>
           <span class="skill-tag">Conditional Access</span>
           <span class="skill-tag">Zero Trust</span>
+          <span class="skill-tag">SAML</span>
+          <span class="skill-tag">OAuth 2.0</span>
+          <span class="skill-tag">OIDC</span>
+          <span class="skill-tag">SCIM</span>
+          <span class="skill-tag">LDAP</span>
         </div>
       </div>
       <div class="skill-card">
@@ -240,9 +245,9 @@
           <h3>Server / Infrastructure Support Engineer</h3>
           <div class="company">TechNerds Solutions · Chennai</div>
           <ul>
-            <li>Administer hybrid IT infrastructure spanning Microsoft 365, Entra ID (Azure AD), Exchange Online, on-prem Active Directory, and Linux-based mail servers (Exim4, IceWarp)</li>
-            <li>Manage user identities and access in Microsoft Entra ID — account provisioning, access reviews, and MFA/password issue resolution</li>
-            <li>Support Cisco Duo MFA enrollment and troubleshooting for end users</li>
+            <li>Administer hybrid IT infrastructure spanning Microsoft 365, Entra ID (Azure AD), Exchange Online, on-prem Active Directory, and Linux-based mail servers (Exim4, IceWarp), ensuring reliable email delivery, identity management, and system uptime</li>
+            <li>Administer and troubleshoot user identities and access in Microsoft Entra ID — account provisioning, access reviews, and password/MFA issue resolution, applying SAML, OAuth 2.0, and OIDC for SSO/authentication troubleshooting</li>
+            <li>Support Cisco Duo MFA enrollment and troubleshooting for end users, using Conditional Access and LDAP-based directory lookups to verify user identity</li>
             <li>Provide remote server support and ticket resolution via ScreenConnect and SSH (PuTTY)</li>
           </ul>
         </div>
@@ -312,35 +317,7 @@
     <div class="sec-label">Projects</div>
     <div class="projects-grid">
 
-      <!-- Existing 3 -->
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-server" aria-hidden="true"></i></div>
-        <h3>Active Directory Home Lab</h3>
-        <p>Installed and configured Windows Server + AD in a virtual environment. Created domain users, groups, password policies, OUs, and GPOs. Simulated domain joining and user access troubleshooting scenarios.</p>
-        <div class="proj-stack">
-          <span>Windows Server</span><span>VirtualBox</span><span>Active Directory</span><span>Group Policy</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-network" aria-hidden="true"></i></div>
-        <h3>Network Simulation Lab</h3>
-        <p>Configured IP addressing and subnetting for simulated topologies. Practiced DNS &amp; DHCP configuration and troubleshooting. Simulated routing between segments using static routes.</p>
-        <div class="proj-stack">
-          <span>Cisco Packet Tracer</span><span>DNS</span><span>DHCP</span><span>Static Routing</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-terminal-2" aria-hidden="true"></i></div>
-        <h3>Linux Sysadmin Practice</h3>
-        <p>File management, permissions, and process monitoring on Ubuntu. Wrote Python scripts to automate repetitive sysadmin tasks. Configured users, groups, and sudo privileges for access management.</p>
-        <div class="proj-stack">
-          <span>Ubuntu</span><span>Python</span><span>Bash</span><span>User Management</span>
-        </div>
-      </div>
-
-      <!-- New IAM-focused projects -->
+      <!-- IAM Projects first -->
       <div class="proj-card iam">
         <div class="proj-new-label">✦ IAM Focus</div>
         <div class="proj-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
@@ -368,6 +345,34 @@
         <p>Built a PowerShell script to automate bulk user creation, group assignment, and password resets in Active Directory. Reduces manual effort for repetitive IT helpdesk tasks and serves as a foundation for Entra ID automation.</p>
         <div class="proj-stack">
           <span>PowerShell</span><span>Active Directory</span><span>Automation</span><span>User Provisioning</span>
+        </div>
+      </div>
+
+      <!-- Basic projects last -->
+      <div class="proj-card">
+        <div class="proj-icon"><i class="ti ti-server" aria-hidden="true"></i></div>
+        <h3>Active Directory Home Lab</h3>
+        <p>Installed and configured Windows Server + AD in a virtual environment. Created domain users, groups, password policies, OUs, and GPOs. Simulated domain joining and user access troubleshooting scenarios.</p>
+        <div class="proj-stack">
+          <span>Windows Server</span><span>VirtualBox</span><span>Active Directory</span><span>Group Policy</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon"><i class="ti ti-network" aria-hidden="true"></i></div>
+        <h3>Network Simulation Lab</h3>
+        <p>Configured IP addressing and subnetting for simulated topologies. Practiced DNS &amp; DHCP configuration and troubleshooting. Simulated routing between segments using static routes.</p>
+        <div class="proj-stack">
+          <span>Cisco Packet Tracer</span><span>DNS</span><span>DHCP</span><span>Static Routing</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon"><i class="ti ti-terminal-2" aria-hidden="true"></i></div>
+        <h3>Linux Sysadmin Practice</h3>
+        <p>File management, permissions, and process monitoring on Ubuntu. Wrote Python scripts to automate repetitive sysadmin tasks. Configured users, groups, and sudo privileges for access management.</p>
+        <div class="proj-stack">
+          <span>Ubuntu</span><span>Python</span><span>Bash</span><span>User Management</span>
         </div>
       </div>
 
