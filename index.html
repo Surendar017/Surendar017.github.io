@@ -1,415 +1,996 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surendar N – IT Server & IAM Engineer</title>
+  <title>Surendar N. | Zero Trust &amp; IAM Command Center</title>
+
+  <!-- Fonts: Space Mono & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons CDN -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            slateCard: '#0d1324',
+            slateHover: '#131c33',
+            cyberCyan: '#00d4aa',
+            azureBlue: '#378ADD',
+            textMain: '#e8edf5',
+            textMuted: '#8892a4',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0a0f1e;
-      --surface: #111827;
-      --surface2: #1a2235;
-      --accent: #00d4aa;
-      --accent2: #378ADD;
-      --text: #e8edf5;
-      --muted: #8892a4;
-      --border: rgba(0,212,170,0.2);
-      --mono: 'Space Mono', monospace;
-      --sans: 'DM Sans', sans-serif;
+    /* Custom grid background & subtle security console styling */
+    body {
+      background-color: #060913;
+      color: #e8edf5;
+      background-image:
+        linear-gradient(to right, rgba(0, 212, 170, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(55, 138, 221, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      overflow-x: hidden;
     }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
-    .portfolio { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 
-    /* HERO */
-    .hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
-    .tag-line { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 3px; margin-bottom: 1rem; text-transform: uppercase; }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 600; line-height: 1.1; margin-bottom: 0.75rem; }
-    .hero h1 span { color: var(--accent); }
-    .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 600px; line-height: 1.75; margin-bottom: 1.5rem; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.75rem; }
-    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); background: rgba(0,212,170,0.07); }
-    .badge.highlight { border-color: rgba(55,138,221,0.5); color: var(--accent2); background: rgba(55,138,221,0.08); }
-    .contacts { display: flex; flex-wrap: wrap; gap: 20px; }
-    .contact-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .contact-item:hover { color: var(--text); }
-    .contact-item i { color: var(--accent2); font-size: 16px; }
+    .bento-card {
+      background: linear-gradient(165deg, rgba(13, 19, 36, 0.94), rgba(10, 15, 29, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
 
-    /* SECTIONS */
-    .section { margin-bottom: 2.75rem; }
-    .sec-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
-    .sec-label::before { content: '//'; color: var(--muted); }
+    .bento-card:hover {
+      border-color: rgba(0, 212, 170, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(0, 212, 170, 0.14);
+    }
 
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .skill-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1rem 1.1rem; transition: border-color 0.2s, background 0.2s; }
-    .skill-card:hover { border-color: var(--border); background: var(--surface2); }
-    .skill-card.featured { border-color: rgba(55,138,221,0.25); }
-    .skill-card h4 { font-size: 11px; color: var(--accent); font-family: var(--mono); margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
-    .skill-card.featured h4 { color: var(--accent2); }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .skill-tag { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid rgba(255,255,255,0.08); }
+    .bento-card-azure:hover {
+      border-color: rgba(55, 138, 221, 0.45);
+      box-shadow: 0 10px 30px -12px rgba(55, 138, 221, 0.18);
+    }
 
-    /* CERT BANNER */
-    .cert-banner { background: linear-gradient(135deg, rgba(55,138,221,0.12), rgba(0,212,170,0.08)); border: 1px solid rgba(55,138,221,0.3); border-radius: 10px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 14px; margin-bottom: 2.75rem; }
-    .cert-banner i { font-size: 26px; color: var(--accent2); flex-shrink: 0; }
-    .cert-banner strong { font-size: 14px; display: block; margin-bottom: 2px; }
-    .cert-banner span { font-size: 12px; color: var(--muted); }
-    .cert-pill { margin-left: auto; font-family: var(--mono); font-size: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(55,138,221,0.15); color: var(--accent2); border: 1px solid rgba(55,138,221,0.3); white-space: nowrap; }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
 
-    /* TIMELINE */
-    .timeline { display: flex; flex-direction: column; }
-    .tl-item { display: grid; grid-template-columns: 120px 1px 1fr; gap: 0 18px; padding-bottom: 2rem; }
-    .tl-date { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; padding-top: 3px; line-height: 1.6; }
-    .tl-line { background: var(--border); position: relative; }
-    .tl-line::before { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
-    .tl-item.current .tl-line::before { background: var(--accent2); box-shadow: 0 0 8px rgba(55,138,221,0.6); }
-    .tl-item:last-child .tl-line { background: linear-gradient(to bottom, var(--border), transparent); }
-    .tl-body h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-    .tl-body .company { font-size: 12px; color: var(--accent2); margin-bottom: 8px; font-family: var(--mono); }
-    .tl-body ul { list-style: none; }
-    .tl-body ul li { font-size: 13px; color: var(--muted); padding: 3px 0 3px 16px; position: relative; line-height: 1.65; }
-    .tl-body ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .live-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
 
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .proj-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.35rem; transition: border-color 0.2s, transform 0.2s; }
-    .proj-card:hover { border-color: rgba(0,212,170,0.4); transform: translateY(-3px); }
-    .proj-card.iam { border-color: rgba(55,138,221,0.2); }
-    .proj-card.iam:hover { border-color: rgba(55,138,221,0.5); }
-    .proj-icon { font-size: 24px; color: var(--accent); margin-bottom: 10px; }
-    .proj-card.iam .proj-icon { color: var(--accent2); }
-    .proj-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    .proj-card p { font-size: 12.5px; color: var(--muted); line-height: 1.75; margin-bottom: 12px; }
-    .proj-stack { display: flex; flex-wrap: wrap; gap: 5px; }
-    .proj-stack span { font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 3px; background: rgba(0,212,170,0.1); color: var(--accent); border: 1px solid rgba(0,212,170,0.2); }
-    .proj-card.iam .proj-stack span { background: rgba(55,138,221,0.1); color: var(--accent2); border-color: rgba(55,138,221,0.2); }
-    .proj-new-label { font-family: var(--mono); font-size: 9px; color: var(--accent2); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; opacity: 0.8; }
-
-    /* EDUCATION */
-    .edu-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 1.35rem 1.75rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-    .edu-icon { font-size: 32px; color: var(--accent2); }
-    .edu-info h3 { font-size: 15px; font-weight: 600; }
-    .edu-info p { font-size: 13px; color: var(--muted); margin-top: 3px; }
-    .edu-cgpa { margin-left: auto; font-family: var(--mono); font-size: 28px; color: var(--accent); font-weight: 700; text-align: center; }
-    .edu-cgpa span { display: block; font-size: 11px; color: var(--muted); margin-top: -2px; }
-
-    /* FOOTER */
-    footer { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1rem; font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .status { display: flex; align-items: center; gap: 7px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
-    @media (max-width: 600px) {
-      .tl-item { grid-template-columns: 85px 1px 1fr; }
-      .tl-date { font-size: 10px; }
-      .edu-cgpa { margin-left: 0; }
-      .cert-pill { margin-left: 0; margin-top: 8px; }
-      .cert-banner { flex-wrap: wrap; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a2540;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00d4aa;
     }
   </style>
 </head>
-<body>
-<div class="portfolio">
+<body class="font-sans antialiased selection:bg-cyberCyan/20 selection:text-cyberCyan">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="tag-line">IT Server &amp; Infrastructure Support Engineer</div>
-    <h1>Surendar <span>N.</span></h1>
-    <p class="hero-sub">IT Server &amp; Infrastructure Support Engineer at TechNerds Solutions.<br>Skilled in Microsoft Entra ID, Cisco Duo MFA, Active Directory, Cisco networking, Linux administration, and hybrid IT infrastructure support. Pursuing SC-300 for a focused move into IAM &amp; Cybersecurity.</p>
-    <div class="badges">
-      <span class="badge highlight">SC-300 In Progress</span>
-      <span class="badge">Microsoft Entra ID</span>
-      <span class="badge">Cisco Duo MFA</span>
-      <span class="badge">Active Directory</span>
-      <span class="badge">CCNA Fundamentals</span>
-      <span class="badge">Linux Admin</span>
-      <span class="badge">Python Scripting</span>
-    </div>
-    <div class="contacts">
-      <a class="contact-item" href="mailto:nsurendar001@gmail.com"><i class="ti ti-mail"></i> nsurendar001@gmail.com</a>
-      <a class="contact-item" href="tel:9150440990"><i class="ti ti-phone"></i> 9150440990</a>
-      <a class="contact-item" href="https://linkedin.com/in/surendar-n-b83796247" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
-      <a class="contact-item" href="https://surendar017.github.io" target="_blank"><i class="ti ti-world"></i> surendar017.github.io</a>
-      <span class="contact-item"><i class="ti ti-map-pin"></i> Chennai, Tamil Nadu</span>
-    </div>
-  </section>
+  <!-- 1. TOP IDENTITY TELEMETRY STATUS BAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Live Telemetry Status -->
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="live-pulse absolute inline-flex h-full w-full rounded-full bg-cyberCyan opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyberCyan"></span>
+        </span>
+        <span class="font-mono text-[11px] sm:text-xs tracking-wider text-cyberCyan font-bold">
+          STATUS: OPEN TO IAM / IDENTITY SECURITY
+        </span>
+      </div>
 
-  <!-- CERT BANNER -->
-  <div class="cert-banner">
-    <i class="ti ti-shield-check"></i>
-    <div>
-      <strong>SC-300 – Microsoft Identity and Access Administrator Associate</strong>
-      <span>Currently studying · Microsoft Certified (In Progress)</span>
-    </div>
-    <div class="cert-pill">⚡ In Progress</div>
-  </div>
-
-  <!-- SKILLS -->
-  <section class="section">
-    <div class="sec-label">Technical Skills</div>
-    <div class="skills-grid">
-      <div class="skill-card featured">
-        <h4>Identity &amp; Access Management</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Microsoft Entra ID</span>
-          <span class="skill-tag">Cisco Duo (MFA)</span>
-          <span class="skill-tag">Active Directory</span>
-          <span class="skill-tag">User Provisioning</span>
-          <span class="skill-tag">Access Reviews</span>
-          <span class="skill-tag">SSO Concepts</span>
-          <span class="skill-tag">Conditional Access</span>
-          <span class="skill-tag">Zero Trust</span>
-          <span class="skill-tag">SAML</span>
-          <span class="skill-tag">OAuth 2.0</span>
-          <span class="skill-tag">OIDC</span>
-          <span class="skill-tag">SCIM</span>
-          <span class="skill-tag">LDAP</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Networking</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">TCP/IP</span>
-          <span class="skill-tag">Subnetting</span>
-          <span class="skill-tag">LAN/WAN</span>
-          <span class="skill-tag">VLAN</span>
-          <span class="skill-tag">STP/RSTP</span>
-          <span class="skill-tag">RIP</span>
-          <span class="skill-tag">EIGRP</span>
-          <span class="skill-tag">OSPF</span>
-          <span class="skill-tag">DHCP</span>
-          <span class="skill-tag">Basic VPN</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Cisco Technologies</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Router Configuration</span>
-          <span class="skill-tag">Switch Configuration</span>
-          <span class="skill-tag">Inter-VLAN Routing</span>
-          <span class="skill-tag">Telnet / Remote Access</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Systems Administration</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Windows Server</span>
-          <span class="skill-tag">Linux (Ubuntu)</span>
-          <span class="skill-tag">Microsoft 365</span>
-          <span class="skill-tag">Exchange Online</span>
-          <span class="skill-tag">Exim4 Mail Server</span>
-          <span class="skill-tag">IceWarp</span>
-          <span class="skill-tag">Group Policy</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Hardware &amp; Support</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Desktop Assembly</span>
-          <span class="skill-tag">Hardware Troubleshooting</span>
-          <span class="skill-tag">OS Installation</span>
-          <span class="skill-tag">Printer Setup</span>
-          <span class="skill-tag">ScreenConnect</span>
-          <span class="skill-tag">SSH / PuTTY</span>
-          <span class="skill-tag">Ticketing Tools</span>
-        </div>
-      </div>
-      <div class="skill-card featured">
-        <h4>Security &amp; Monitoring</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Incident Response (IR)</span>
-          <span class="skill-tag">SentinelOne (EDR)</span>
-          <span class="skill-tag">Nagios (Infrastructure Monitoring)</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Scripting &amp; AI Tools</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Bash</span>
-          <span class="skill-tag">PowerShell (learning)</span>
-          <span class="skill-tag">ChatGPT</span>
-          <span class="skill-tag">Claude</span>
-          <span class="skill-tag">MS Copilot</span>
-        </div>
+      <!-- Telemetry Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px]">
+        <span class="px-2.5 py-1 rounded-md bg-slateCard border border-white/10 text-textMuted">
+          TENANT: <strong class="text-textMain font-normal">HYBRID AD + ENTRA ID</strong>
+        </span>
+        <span class="px-2.5 py-1 rounded-md bg-azureBlue/10 border border-azureBlue/30 text-azureBlue">
+          CERT: SC-300 IN PROGRESS
+        </span>
+        <span class="hidden md:inline-flex px-2.5 py-1 rounded-md bg-slateCard border border-white/10 text-textMuted">
+          LOCATION: <strong class="text-textMain font-normal">CHENNAI, IN</strong>
+        </span>
       </div>
     </div>
-  </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section">
-    <div class="sec-label">Experience &amp; Training</div>
-    <div class="timeline">
+    <!-- Quick Sub-Navigation -->
+    <nav class="border-t border-white/5 bg-slateCard/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between overflow-x-auto gap-4">
+        <a href="#top" class="font-mono text-xs font-bold text-textMain tracking-wider shrink-0">
+          SURENDAR<span class="text-cyberCyan">_N</span> // IAM-OPS
+        </a>
+        <div class="flex items-center gap-4 sm:gap-6 font-mono text-[11px] text-textMuted shrink-0">
+          <a href="#skills" class="hover:text-cyberCyan transition-colors">01.SKILLS_MATRIX</a>
+          <a href="#labs" class="hover:text-cyberCyan transition-colors">02.IAM_LABS</a>
+          <a href="#experience" class="hover:text-cyberCyan transition-colors">03.EXPERIENCE</a>
+          <a href="#education" class="hover:text-cyberCyan transition-colors">04.EDUCATION</a>
+          <a href="#contact" class="hover:text-azureBlue transition-colors">05.CONNECT</a>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-      <div class="tl-item current">
-        <div class="tl-date">Jul 2026<br>– Present</div>
-        <div class="tl-line"></div>
-        <div class="tl-body">
-          <h3>Server / Infrastructure Support Engineer</h3>
-          <div class="company">TechNerds Solutions · Chennai</div>
-          <ul>
-            <li>Administer hybrid IT infrastructure spanning Microsoft 365, Entra ID (Azure AD), Exchange Online, on-prem Active Directory, and Linux-based mail servers (Exim4, IceWarp), ensuring reliable email delivery, identity management, and system uptime</li>
-            <li>Administer and troubleshoot user identities and access in Microsoft Entra ID — account provisioning, access reviews, and password/MFA issue resolution, applying SAML, OAuth 2.0, and OIDC for SSO/authentication troubleshooting</li>
-            <li>Support Cisco Duo MFA enrollment and troubleshooting for end users, using Conditional Access and LDAP-based directory lookups to verify user identity</li>
-            <li>Provide remote server support and ticket resolution via ScreenConnect and SSH (PuTTY)</li>
-            <li>Monitor server and service health using Nagios, responding to alerts to maintain uptime and minimize downtime for client environments</li>
-            <li>Use SentinelOne to monitor endpoints, investigate threat alerts, and support incident response (IR) by triaging, containing, and escalating security incidents</li>
-          </ul>
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14">
+
+    <!-- 2. BENTO GRID HERO SECTION -->
+    <section aria-label="Identity Overview" class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+
+      <!-- Left Main Card (2 Columns on Desktop) -->
+      <div class="lg:col-span-2 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <!-- Decorative Ambient Glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyberCyan/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-azureBlue/10 blur-3xl"></div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyberCyan/10 border border-cyberCyan/25 font-mono text-[11px] text-cyberCyan mb-4">
+            <i class="ti ti-shield-lock text-sm"></i>
+            <span>IDENTITY &amp; INFRASTRUCTURE OPERATIONS CONSOLE</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-textMain mb-2">
+            Surendar <span class="text-cyberCyan">N.</span>
+          </h1>
+
+          <p class="font-mono text-xs sm:text-sm text-azureBlue mb-4">
+            IT Server &amp; Infrastructure Support Engineer &rarr; IAM &amp; Identity Security
+          </p>
+
+          <p class="text-textMuted text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+            Hybrid infrastructure and identity engineer at <span class="text-textMain font-medium">TechNerds Solutions</span> with hands-on production administration across <span class="text-textMain font-medium">Microsoft Entra ID (Azure AD)</span>, <span class="text-textMain font-medium">Cisco Duo MFA</span>, on-premises <span class="text-textMain font-medium">Active Directory</span>, <span class="text-textMain font-medium">Linux mail &amp; server systems</span>, and <span class="text-textMain font-medium">SentinelOne EDR</span>. Currently pursuing <span class="text-cyberCyan font-medium">SC-300</span> to advance into dedicated Identity &amp; Access Management and Zero Trust Security engineering.
+          </p>
+        </div>
+
+        <!-- Contact & Profile Action Pills -->
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+          <a href="mailto:nsurendar001@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyberCyan/15 hover:bg-cyberCyan/25 border border-cyberCyan/40 text-cyberCyan font-mono text-xs transition-all">
+            <i class="ti ti-mail text-base"></i>
+            <span>nsurendar001@gmail.com</span>
+          </a>
+
+          <a href="tel:9150440990" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slateHover hover:bg-white/10 border border-white/10 text-textMain font-mono text-xs transition-all">
+            <i class="ti ti-phone text-base text-azureBlue"></i>
+            <span>+91 9150440990</span>
+          </a>
+
+          <a href="https://surendar017.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slateHover hover:bg-white/10 border border-white/10 text-textMain font-mono text-xs transition-all">
+            <i class="ti ti-brand-github text-base text-cyberCyan"></i>
+            <span>surendar017.github.io</span>
+          </a>
+
+          <a href="#contact" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-azureBlue/15 hover:bg-azureBlue/25 border border-azureBlue/35 text-azureBlue font-mono text-xs transition-all">
+            <i class="ti ti-brand-linkedin text-base"></i>
+            <span>LinkedIn: Surendar N</span>
+          </a>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-textMuted font-mono text-xs">
+            <i class="ti ti-map-pin text-base text-cyberCyan"></i>
+            <span>Chennai, Tamil Nadu</span>
+          </span>
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-date">Jan 2026<br>– Jun 2026</div>
-        <div class="tl-line"></div>
-        <div class="tl-body">
-          <h3>IT Networking Internship</h3>
-          <div class="company">Daphne Infotech · Chennai</div>
-          <ul>
-            <li>Assisted in configuring Cisco routers and switches; performed IP configuration, VLAN setup, subnetting, and routing protocols (RIP, EIGRP, OSPF)</li>
-            <li>Installed Windows OS and software; assembled desktops; performed hardware diagnostics; configured printers and Outlook email setup</li>
-            <li>Assisted in Windows Server installation, Active Directory configuration, user management, and system security procedures</li>
-            <li>Linux fundamentals: commands, file systems, user permissions, and basic system administration</li>
-          </ul>
+      <!-- Right Column Stack (2 Bento Cards) -->
+      <div class="flex flex-col gap-4 sm:gap-5">
+
+        <!-- Right Top Card: SC-300 Certification Tracker -->
+        <div class="bento-card bento-card-azure rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-azureBlue flex items-center gap-1.5">
+                <i class="ti ti-certificate text-base"></i> CERTIFICATION TRACKER
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-azureBlue/15 border border-azureBlue/35 font-mono text-[10px] text-azureBlue">
+                IN PROGRESS
+              </span>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-semibold text-textMain leading-snug mb-1">
+              SC-300: Microsoft Identity &amp; Access Administrator Associate
+            </h2>
+            <p class="text-xs text-textMuted mb-4">
+              Active hands-on lab &amp; exam preparation mapped to enterprise Entra ID security operations.
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="mb-4">
+              <div class="flex justify-between font-mono text-[11px] mb-1.5">
+                <span class="text-textMuted">EXAM READINESS &amp; LABS</span>
+                <span class="text-cyberCyan font-bold">72%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-obsidian border border-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-azureBlue to-cyberCyan" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Focus Domains -->
+          <div>
+            <div class="font-mono text-[10px] text-textMuted uppercase tracking-wider mb-2">Core Focus Areas</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 font-mono text-[11px] text-textMain">Conditional Access</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 font-mono text-[11px] text-textMain">PIM &amp; RBAC</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 font-mono text-[11px] text-textMain">SSO / Federation</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 font-mono text-[11px] text-textMain">Identity Governance</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Right Bottom Card: Core Protocol & Stack Quick-Matrix -->
+        <div class="bento-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-cyberCyan flex items-center gap-1.5">
+              <i class="ti ti-cpu text-base"></i> CORE PROTOCOL &amp; STACK MATRIX
+            </span>
+            <span class="font-mono text-[10px] text-textMuted">IAM // OPS</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 font-mono text-xs">
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">SAML 2.0</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">OAuth 2.0</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">OIDC</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">SCIM</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-azureBlue"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">LDAP</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">Zero Trust</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-azureBlue"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">PowerShell</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-azureBlue"></span>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-obsidian border border-white/10 flex items-center justify-between">
+              <span class="text-textMain">Python</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FILTERABLE SKILLS MATRIX -->
+    <section id="skills" class="space-y-5 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyberCyan tracking-widest uppercase mb-1">// 01. CAPABILITY TELEMETRY</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-textMain">Technical Skills Matrix</h2>
+        </div>
+        <p class="font-mono text-xs text-textMuted">Filter operational domains below</p>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-date">Oct 2024<br>– Mar 2026</div>
-        <div class="tl-line"></div>
-        <div class="tl-body">
-          <h3>Technical Associate</h3>
-          <div class="company">AGS Health · Chennai</div>
-          <ul>
-            <li>Used ticketing systems to track, escalate, and resolve client issues with a focus on first-call resolution</li>
-            <li>Communicated with US-based clients via calls and email to troubleshoot queries and ensure customer success</li>
-            <li>Applied problem-solving skills to address client concerns and deliver accurate, courteous support</li>
-            <li>Documented workflows and resolutions to maintain accurate records and improve team efficiency</li>
-          </ul>
-        </div>
+      <!-- Filter Tabs -->
+      <div id="skill-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Skill Categories">
+        <button type="button" data-filter="all" class="skill-tab active px-3.5 py-2 rounded-xl font-mono text-xs border border-cyberCyan bg-cyberCyan/15 text-cyberCyan transition-all cursor-pointer">
+          All Systems
+        </button>
+        <button type="button" data-filter="iam" class="skill-tab px-3.5 py-2 rounded-xl font-mono text-xs border border-white/10 bg-slateCard text-textMuted hover:text-textMain hover:border-white/25 transition-all cursor-pointer">
+          IAM &amp; Protocols
+        </button>
+        <button type="button" data-filter="security" class="skill-tab px-3.5 py-2 rounded-xl font-mono text-xs border border-white/10 bg-slateCard text-textMuted hover:text-textMain hover:border-white/25 transition-all cursor-pointer">
+          Security &amp; Monitoring
+        </button>
+        <button type="button" data-filter="infra" class="skill-tab px-3.5 py-2 rounded-xl font-mono text-xs border border-white/10 bg-slateCard text-textMuted hover:text-textMain hover:border-white/25 transition-all cursor-pointer">
+          Cloud &amp; Infra
+        </button>
+        <button type="button" data-filter="network" class="skill-tab px-3.5 py-2 rounded-xl font-mono text-xs border border-white/10 bg-slateCard text-textMuted hover:text-textMain hover:border-white/25 transition-all cursor-pointer">
+          Networking (CCNA)
+        </button>
+        <button type="button" data-filter="scripting" class="skill-tab px-3.5 py-2 rounded-xl font-mono text-xs border border-white/10 bg-slateCard text-textMuted hover:text-textMain hover:border-white/25 transition-all cursor-pointer">
+          Scripting &amp; AI
+        </button>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-date">Jul 2023<br>– Aug 2024</div>
-        <div class="tl-line"></div>
-        <div class="tl-body">
-          <h3>AR Executive – Medical Billing</h3>
-          <div class="company">Omega Healthcare · Chennai</div>
-          <ul>
-            <li>Managed insurance claim processing and denial management for US healthcare clients</li>
-            <li>Educated clients on billing processes and resolved account-related concerns promptly</li>
-            <li>Built strong communication, workflow management, and documentation skills</li>
-          </ul>
+      <!-- Skills Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Category 1: Identity & Access Management -->
+        <div data-category="iam" class="skill-card bento-card rounded-2xl p-5 border-cyberCyan/30">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyberCyan flex items-center gap-2">
+              <i class="ti ti-fingerprint text-lg"></i> Identity &amp; Access Management
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan">PRIMARY</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-cyberCyan/25 text-xs text-textMain">Microsoft Entra ID (Azure AD)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-cyberCyan/25 text-xs text-textMain">Cisco Duo (MFA)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Active Directory</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">User/Access Provisioning</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Access Reviews</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 text-xs text-azureBlue">Conditional Access</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 text-xs text-azureBlue">Zero Trust</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">SSO Concepts</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-cyberCyan">SAML</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-cyberCyan">OAuth 2.0</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-cyberCyan">OpenID Connect (OIDC)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-textMuted">SCIM</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-textMuted">LDAP</span>
+          </div>
         </div>
+
+        <!-- Category 2: Security & Monitoring -->
+        <div data-category="security" class="skill-card bento-card bento-card-azure rounded-2xl p-5 border-azureBlue/30">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-azureBlue flex items-center gap-2">
+              <i class="ti ti-radar-2 text-lg"></i> Security &amp; Monitoring
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-azureBlue/10 text-azureBlue">SEC-OPS</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 text-xs text-textMain">SentinelOne (EDR)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 text-xs text-textMain">Incident Response (IR)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Nagios (Infrastructure Monitoring)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Endpoint Triage &amp; Containment</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Systems & Cloud Administration -->
+        <div data-category="infra" class="skill-card bento-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyberCyan flex items-center gap-2">
+              <i class="ti ti-server-2 text-lg"></i> Systems &amp; Cloud Admin
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 text-textMuted">HYBRID</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMain">Windows Server</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMain">Linux (Ubuntu)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Microsoft 365</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Exchange Online</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Exim4 Mail Server</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">IceWarp</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Group Policy (GPO)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">OS Installation &amp; Hardware Diagnostics</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Networking & Cisco -->
+        <div data-category="network" class="skill-card bento-card rounded-2xl p-5 md:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-azureBlue flex items-center gap-2">
+              <i class="ti ti-network text-lg"></i> Networking &amp; Cisco Technologies
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/5 text-textMuted">CCNA TRAINED</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMain">TCP/IP</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMain">Subnetting</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">LAN/WAN</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">VLAN</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Inter-VLAN Routing</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">STP/RSTP</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">RIP</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">EIGRP</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">OSPF</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">DHCP</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">DNS</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Basic VPN</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Cisco Router &amp; Switch Config</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">SSH / PuTTY</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">ScreenConnect</span>
+          </div>
+        </div>
+
+        <!-- Category 5: Scripting & AI Productivity -->
+        <div data-category="scripting" class="skill-card bento-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyberCyan flex items-center gap-2">
+              <i class="ti ti-terminal-2 text-lg"></i> Scripting &amp; AI Productivity
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyberCyan/10 text-cyberCyan">AUTOMATION</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-cyberCyan/25 text-xs text-textMain">Python (Automation)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMain">Bash</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-azureBlue/30 text-xs text-azureBlue">PowerShell (Learning)</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">ChatGPT</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Claude</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Google Gemini</span>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 text-xs text-textMuted">Microsoft Copilot</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE HANDS-ON LABS & IAM PROJECTS -->
+    <section id="labs" class="space-y-5 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="font-mono text-xs text-azureBlue tracking-widest uppercase mb-1">// 02. LABS &amp; ARCHITECTURE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-textMain">Hands-On Labs &amp; IAM Projects</h2>
+        </div>
+        <p class="font-mono text-xs text-textMuted">Click any card to inspect Problem &rarr; Implementation &rarr; Outcome</p>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-date">Feb – Apr 2023</div>
-        <div class="tl-line"></div>
-        <div class="tl-body">
-          <h3>Python Full Stack Intern</h3>
-          <div class="company">Shiash Infotech Pvt. Ltd</div>
-          <ul>
-            <li>Built web applications using Python and full stack technologies over a 3-month internship</li>
-          </ul>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically via JS for clean modal inspection -->
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE & TRAINING TIMELINE -->
+    <section id="experience" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyberCyan tracking-widest uppercase mb-1">// 03. OPERATIONAL HISTORY</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-textMain">Experience &amp; Training Timeline</h2>
         </div>
+        <p class="font-mono text-xs text-textMuted">Production IT, IAM &amp; Enterprise Support</p>
       </div>
 
+      <div class="relative space-y-5 before:content-[''] before:absolute before:left-4 sm:before:left-6 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-cyberCyan before:via-azureBlue/50 before:to-transparent">
+
+        <!-- Role 1: TechNerds Solutions (Current) -->
+        <article class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3.5 h-3.5 rounded-full bg-cyberCyan ring-4 ring-cyberCyan/20"></span>
+          <div class="bento-card rounded-2xl p-5 sm:p-6 border-cyberCyan/35">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="inline-flex items-center gap-1.5 font-mono text-[10px] text-cyberCyan uppercase tracking-wider mb-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyberCyan live-pulse"></span> CURRENT ROLE
+                </div>
+                <h3 class="text-lg font-bold text-textMain">Server / Infrastructure Support Engineer</h3>
+                <div class="font-mono text-xs text-azureBlue">TechNerds Solutions &middot; Chennai</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-cyberCyan/10 border border-cyberCyan/30 font-mono text-xs text-cyberCyan">
+                Jul 2026 &ndash; Present
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-2 text-sm text-textMuted">
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Administer and support hybrid IT infrastructure spanning <strong class="text-textMain font-medium">Microsoft 365, Entra ID (Azure AD), Exchange Online</strong>, and on-prem <strong class="text-textMain font-medium">Active Directory</strong>, alongside Linux-based mail servers (<strong class="text-textMain font-medium">Exim4</strong> and <strong class="text-textMain font-medium">IceWarp</strong>).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Manage and troubleshoot user identities and access in <strong class="text-textMain font-medium">Microsoft Entra ID</strong> — account provisioning, access reviews, password/MFA issue resolution, and SSO/authentication troubleshooting using <strong class="text-textMain font-medium">SAML, OAuth 2.0, and OIDC</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Support <strong class="text-textMain font-medium">Cisco Duo MFA</strong> enrollment and troubleshooting for end users, leveraging <strong class="text-textMain font-medium">Conditional Access</strong> and <strong class="text-textMain font-medium">LDAP</strong> directory lookups to verify user identity.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Monitor server and service health using <strong class="text-textMain font-medium">Nagios</strong>, and investigate endpoint threat alerts in <strong class="text-textMain font-medium">SentinelOne (EDR)</strong> to support Incident Response (IR) triage, containment, and escalation.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Deliver remote server administration and ticket resolution across client environments via <strong class="text-textMain font-medium">ScreenConnect</strong> and <strong class="text-textMain font-medium">SSH (PuTTY)</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 2: Daphne Infotech -->
+        <article class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3.5 h-3.5 rounded-full bg-azureBlue ring-4 ring-obsidian"></span>
+          <div class="bento-card bento-card-azure rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-lg font-bold text-textMain">IT Networking Internship</h3>
+                <div class="font-mono text-xs text-azureBlue">Daphne Infotech &middot; Chennai</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slateHover border border-white/10 font-mono text-xs text-textMuted">
+                Jan 2026 &ndash; Jun 2026
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-2 text-sm text-textMuted">
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-azureBlue shrink-0 mt-1"></i>
+                <span>Configured Cisco routers and switches; implemented IP addressing, VLAN segmentation, subnetting, and dynamic routing protocols (<strong class="text-textMain font-medium">RIP, EIGRP, OSPF</strong>).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-azureBlue shrink-0 mt-1"></i>
+                <span>Assisted in <strong class="text-textMain font-medium">Windows Server</strong> installation, <strong class="text-textMain font-medium">Active Directory</strong> user management, and baseline system security procedures.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-azureBlue shrink-0 mt-1"></i>
+                <span>Executed Linux system fundamentals (file systems, permissions, CLI utilities), desktop hardware diagnostics, and Windows OS deployment.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 3: AGS Health -->
+        <article class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3.5 h-3.5 rounded-full bg-slateHover border-2 border-cyberCyan"></span>
+          <div class="bento-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-lg font-bold text-textMain">Technical Associate</h3>
+                <div class="font-mono text-xs text-azureBlue">AGS Health &middot; Chennai</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slateHover border border-white/10 font-mono text-xs text-textMuted">
+                Oct 2024 &ndash; Mar 2026
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-2 text-sm text-textMuted">
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Managed US client support inquiries via enterprise ticketing tools, focusing on accurate triage, timely escalation, and first-call resolution.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-cyberCyan shrink-0 mt-1"></i>
+                <span>Documented standard operating workflows and issue resolutions to improve team turnaround efficiency and auditability.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 4: Omega Healthcare -->
+        <article class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3.5 h-3.5 rounded-full bg-slateHover border-2 border-textMuted"></span>
+          <div class="bento-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-lg font-bold text-textMain">AR Executive &ndash; Medical Billing</h3>
+                <div class="font-mono text-xs text-azureBlue">Omega Healthcare &middot; Chennai</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slateHover border border-white/10 font-mono text-xs text-textMuted">
+                Jul 2023 &ndash; Aug 2024
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-2 text-sm text-textMuted">
+              <li class="flex items-start gap-2.5">
+                <i class="ti ti-chevron-right text-textMuted shrink-0 mt-1"></i>
+                <span>Handled US healthcare insurance claim processing, denial management, and structured client communication with strict SLA compliance.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Role 5 & 6: Earlier Engineering Internships (Compact Bento Split) -->
+        <div class="relative pl-11 sm:pl-16 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3.5 h-3.5 rounded-full bg-slateHover border-2 border-textMuted"></span>
+
+          <div class="bento-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-textMain">Python Full Stack Intern</h3>
+              <span class="font-mono text-[11px] text-textMuted">Feb &ndash; Apr 2023</span>
+            </div>
+            <div class="font-mono text-xs text-azureBlue mb-2">Shiash Infotech Pvt. Ltd</div>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Built web applications using Python and full-stack technologies during a 3-month software development internship.
+            </p>
+          </div>
+
+          <div class="bento-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-textMain">Internet of Things (IoT) Intern</h3>
+              <span class="font-mono text-[11px] text-textMuted">15 Days</span>
+            </div>
+            <div class="font-mono text-xs text-azureBlue mb-2">Barola Technologies</div>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Gained hands-on exposure to IoT architecture, embedded device connectivity, and sensor-based telemetry systems.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION CARD -->
+    <section id="education" class="space-y-5 scroll-mt-24">
+      <div class="border-b border-white/10 pb-4">
+        <div class="font-mono text-xs text-azureBlue tracking-widest uppercase mb-1">// 04. ACADEMIC CREDENTIALS</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-textMain">Education</h2>
+      </div>
+
+      <div class="bento-card bento-card-azure rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-azureBlue/15 border border-azureBlue/30 flex items-center justify-center text-azureBlue shrink-0">
+            <i class="ti ti-school text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-textMain">B.E. Electronics &amp; Communication Engineering</h3>
+            <p class="text-sm text-textMuted mt-0.5">Jerusalem College of Engineering &middot; Chennai, Tamil Nadu</p>
+            <div class="font-mono text-xs text-azureBlue mt-1">Batch: 2019 &ndash; 2023</div>
+          </div>
+        </div>
+
+        <div class="w-full sm:w-auto px-5 py-3 rounded-xl bg-obsidian border border-cyberCyan/30 flex sm:flex-col items-center justify-between sm:justify-center">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-textMuted">CGPA SCORE</span>
+          <span class="font-mono text-2xl sm:text-3xl font-bold text-cyberCyan">8.5</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & CONTACT ACTION BAR -->
+  <footer id="contact" class="border-t border-white/10 bg-slateCard/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 font-mono text-xs text-cyberCyan">
+          <span class="w-2 h-2 rounded-full bg-cyberCyan live-pulse"></span>
+          <span>GITHUB PAGES READY // DEPLOYED STATIC ARCHITECTURE</span>
+        </div>
+        <p class="text-sm text-textMuted">
+          Target Roles: <span class="text-textMain">IAM Engineer &middot; Identity Security Analyst &middot; Access Management Analyst &middot; Cybersecurity Support</span>
+        </p>
+        <p class="font-mono text-xs text-textMuted">
+          Surendar N. &middot; Chennai, Tamil Nadu &middot; nsurendar001@gmail.com
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" id="copy-email-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyberCyan text-obsidian font-mono text-xs font-bold hover:bg-cyberCyan/90 transition-all cursor-pointer shadow-lg shadow-cyberCyan/15">
+          <i class="ti ti-copy text-base"></i>
+          <span>Copy Email</span>
+        </button>
+
+        <a href="mailto:nsurendar001@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slateHover hover:bg-white/10 border border-white/15 text-textMain font-mono text-xs transition-all">
+          <i class="ti ti-send text-base text-azureBlue"></i>
+          <span>Send Message</span>
+        </a>
+      </div>
     </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section">
-    <div class="sec-label">Projects</div>
-    <div class="projects-grid">
-
-      <!-- IAM Projects first -->
-      <div class="proj-card iam">
-        <div class="proj-new-label">✦ IAM Focus</div>
-        <div class="proj-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
-        <h3>Entra ID &amp; MFA Lab</h3>
-        <p>Set up a Microsoft Entra ID (Azure AD) tenant in a free trial environment. Configured Conditional Access policies, MFA enforcement, and simulated Cisco Duo MFA enrollment flows — mirroring real-world IAM support tasks.</p>
-        <div class="proj-stack">
-          <span>Microsoft Entra ID</span><span>Conditional Access</span><span>Cisco Duo</span><span>MFA</span>
-        </div>
-      </div>
-
-      <div class="proj-card iam">
-        <div class="proj-new-label">✦ IAM Focus</div>
-        <div class="proj-icon"><i class="ti ti-key" aria-hidden="true"></i></div>
-        <h3>Zero Trust Identity Simulation</h3>
-        <p>Simulated a Zero Trust access model using Entra ID Conditional Access policies — enforcing least-privilege access, device compliance, and location-based restrictions. Documented policies aligned to SC-300 exam objectives.</p>
-        <div class="proj-stack">
-          <span>Entra ID</span><span>Zero Trust</span><span>Conditional Access</span><span>SC-300</span>
-        </div>
-      </div>
-
-      <div class="proj-card iam">
-        <div class="proj-new-label">✦ Scripting</div>
-        <div class="proj-icon"><i class="ti ti-code" aria-hidden="true"></i></div>
-        <h3>PowerShell User Provisioning Script</h3>
-        <p>Built a PowerShell script to automate bulk user creation, group assignment, and password resets in Active Directory. Reduces manual effort for repetitive IT helpdesk tasks and serves as a foundation for Entra ID automation.</p>
-        <div class="proj-stack">
-          <span>PowerShell</span><span>Active Directory</span><span>Automation</span><span>User Provisioning</span>
-        </div>
-      </div>
-
-      <!-- Basic projects last -->
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-server" aria-hidden="true"></i></div>
-        <h3>Active Directory Home Lab</h3>
-        <p>Installed and configured Windows Server + AD in a virtual environment. Created domain users, groups, password policies, OUs, and GPOs. Simulated domain joining and user access troubleshooting scenarios.</p>
-        <div class="proj-stack">
-          <span>Windows Server</span><span>VirtualBox</span><span>Active Directory</span><span>Group Policy</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-network" aria-hidden="true"></i></div>
-        <h3>Network Simulation Lab</h3>
-        <p>Configured IP addressing and subnetting for simulated topologies. Practiced DNS &amp; DHCP configuration and troubleshooting. Simulated routing between segments using static routes.</p>
-        <div class="proj-stack">
-          <span>Cisco Packet Tracer</span><span>DNS</span><span>DHCP</span><span>Static Routing</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-icon"><i class="ti ti-terminal-2" aria-hidden="true"></i></div>
-        <h3>Linux Sysadmin Practice</h3>
-        <p>File management, permissions, and process monitoring on Ubuntu. Wrote Python scripts to automate repetitive sysadmin tasks. Configured users, groups, and sudo privileges for access management.</p>
-        <div class="proj-stack">
-          <span>Ubuntu</span><span>Python</span><span>Bash</span><span>User Management</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="section">
-    <div class="sec-label">Education</div>
-    <div class="edu-card">
-      <div class="edu-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
-      <div class="edu-info">
-        <h3>B.E. Electronics &amp; Communication Engineering</h3>
-        <p>Jerusalem College of Engineering · Chennai &nbsp;·&nbsp; 2019 – 2023</p>
-      </div>
-      <div class="edu-cgpa">8.5<span>CGPA</span></div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="status">
-      <div class="dot"></div>
-      Open to · IAM Operations Analyst · Access Management Analyst · User Access Administrator · Cybersecurity Support
-    </div>
-    <div>Surendar N · Chennai, TN · nsurendar001@gmail.com</div>
   </footer>
 
-</div>
+  <!-- INTERACTIVE LAB ARCHITECTURE MODAL -->
+  <div id="lab-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bento-card border-cyberCyan/40 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <!-- Close Button -->
+      <button type="button" id="close-modal-btn" aria-label="Close Architecture Inspector" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-textMuted hover:text-textMain transition-colors cursor-pointer">
+        <i class="ti ti-x text-lg"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-cyberCyan/10 border border-cyberCyan/30 font-mono text-[11px] text-cyberCyan mb-3" id="modal-badge">
+        LAB ARCHITECTURE
+      </div>
+
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-textMain mb-2 pr-8"></h3>
+      <div id="modal-tags" class="flex flex-wrap gap-1.5 mb-6"></div>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+          <div class="font-mono text-xs text-azureBlue uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <i class="ti ti-alert-circle text-base"></i> 01. Problem / Lab Objective
+          </div>
+          <p id="modal-problem" class="text-sm text-textMuted leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+          <div class="font-mono text-xs text-cyberCyan uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <i class="ti ti-settings-automation text-base"></i> 02. Technical Implementation
+          </div>
+          <ul id="modal-steps" class="space-y-1.5 text-sm text-textMuted"></ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-cyberCyan/5 border border-cyberCyan/25">
+          <div class="font-mono text-xs text-cyberCyan uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+            <i class="ti ti-shield-check text-base"></i> 03. Security &amp; Operational Outcome
+          </div>
+          <p id="modal-outcome" class="text-sm text-textMain leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+        <button type="button" id="close-modal-footer-btn" class="px-4 py-2 rounded-xl bg-slateHover hover:bg-white/10 border border-white/15 font-mono text-xs text-textMain transition-colors cursor-pointer">
+          Close Console [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl bg-slateCard border border-cyberCyan/50 shadow-xl flex items-center gap-2.5 font-mono text-xs text-cyberCyan">
+      <i class="ti ti-circle-check text-base"></i>
+      <span id="toast-message">Copied nsurendar001@gmail.com to clipboard!</span>
+    </div>
+  </div>
+
+  <script>
+    // Lab & Project Dataset
+    const labsData = [
+      {
+        id: 'entra-mfa',
+        badge: 'IAM LAB // 01',
+        accent: 'cyan',
+        icon: 'ti-shield-lock',
+        title: 'Entra ID & MFA Lab',
+        summary: 'Configured a Microsoft Entra ID tenant, enforced Conditional Access policies, and simulated Cisco Duo MFA enrollment & troubleshooting flows.',
+        tags: ['Microsoft Entra ID', 'Conditional Access', 'Cisco Duo', 'MFA'],
+        problem: 'Organizations migrating to cloud identity need strong multi-factor authentication enforcement and clear troubleshooting workflows for user enrollment failures and legacy auth blocks.',
+        steps: [
+          'Provisioned a dedicated Microsoft Entra ID (Azure AD) trial tenant with test user personas and security groups.',
+          'Configured baseline Conditional Access policies requiring MFA for all cloud apps and blocking legacy authentication protocols.',
+          'Simulated Cisco Duo MFA enrollment flows, push/passcode verification, and sign-in log diagnostics for locked-out users.'
+        ],
+        outcome: 'Mirrored production IAM Tier-1/Tier-2 troubleshooting workflows, cutting authentication diagnostic time and validating MFA policy behavior before production rollout.'
+      },
+      {
+        id: 'zero-trust',
+        badge: 'ZERO TRUST // 02',
+        accent: 'azure',
+        icon: 'ti-key',
+        title: 'Zero Trust Identity Simulation',
+        summary: 'Simulated least-privilege access, device compliance checks, and location-based restrictions aligned to SC-300 exam objectives.',
+        tags: ['Entra ID', 'Zero Trust', 'Conditional Access', 'SC-300'],
+        problem: 'Perimeter-only security fails in hybrid work environments where identities access corporate resources from untrusted networks and unmanaged endpoints.',
+        steps: [
+          'Implemented "Verify Explicitly" Conditional Access rules combining user risk, named locations (geo-fencing), and compliant device state.',
+          'Applied least-privilege administrative role assignments and tested Report-Only mode to prevent accidental admin lockouts.',
+          'Documented policy matrices and sign-in evaluation traces mapped directly to SC-300 identity protection objectives.'
+        ],
+        outcome: 'Demonstrated end-to-end Zero Trust access control where compromised credentials or non-compliant devices are automatically challenged or blocked.'
+      },
+      {
+        id: 'ps-provisioning',
+        badge: 'AUTOMATION // 03',
+        accent: 'cyan',
+        icon: 'ti-code',
+        title: 'PowerShell User Provisioning Script',
+        summary: 'Automated bulk AD user creation, group assignment, and password resets to eliminate repetitive helpdesk toil.',
+        tags: ['PowerShell', 'Active Directory', 'Automation', 'User Provisioning'],
+        problem: 'Manual onboarding of multiple users in Active Directory is slow, error-prone, and often results in inconsistent security group memberships.',
+        steps: [
+          'Developed a structured PowerShell script ingesting CSV onboarding records to generate standardized AD user accounts.',
+          'Automated OU placement, department-based security group assignment, and forced password change at first logon.',
+          'Included basic error handling and execution logging for audit visibility.'
+        ],
+        outcome: 'Eliminated repetitive manual clicks for bulk provisioning tasks and established a foundation for hybrid Entra ID / Graph API automation.'
+      },
+      {
+        id: 'ad-homelab',
+        badge: 'INFRASTRUCTURE // 04',
+        accent: 'azure',
+        icon: 'ti-server',
+        title: 'Active Directory Home Lab',
+        summary: 'Built domain controller, OUs, GPOs, password policies, and domain-join troubleshooting scenarios.',
+        tags: ['Windows Server', 'VirtualBox', 'Active Directory', 'Group Policy'],
+        problem: 'Needed a safe sandbox to test Group Policy inheritance, domain trust mechanics, and client authentication issues without impacting live environments.',
+        steps: [
+          'Deployed Windows Server in VirtualBox and promoted it to an Active Directory Domain Controller with integrated DNS.',
+          'Structured Organizational Units (OUs) by department and linked GPOs enforcing password complexity, lockout thresholds, and desktop restrictions.',
+          'Joined Windows client VMs to the domain and simulated DNS/Kerberos time-sync and GPO replication troubleshooting.'
+        ],
+        outcome: 'Strengthened core hybrid identity fundamentals, directly supporting daily on-prem AD and Entra ID troubleshooting.'
+      },
+      {
+        id: 'network-lab',
+        badge: 'NETWORKING // 05',
+        accent: 'cyan',
+        icon: 'ti-network',
+        title: 'Network Simulation Lab',
+        summary: 'Designed multi-segment topologies with subnetting, DHCP/DNS services, and routing protocols.',
+        tags: ['Cisco Packet Tracer', 'DNS', 'DHCP', 'Static Routing'],
+        problem: 'Enterprise identity and server reliability depend on clean VLAN segmentation, accurate IP allocation, and deterministic inter-segment routing.',
+        steps: [
+          'Architected multi-subnet topologies in Cisco Packet Tracer with VLSM subnetting and VLAN isolation.',
+          'Configured centralized DHCP pools, DNS resolution records, and static/dynamic routing paths across simulated routers.',
+          'Verified end-to-end packet flow and diagnosed simulated gateway and ACL misconfigurations.'
+        ],
+        outcome: 'Built strong L2/L3 network diagnostic skills essential for isolating connectivity vs. authentication issues.'
+      },
+      {
+        id: 'linux-sysadmin',
+        badge: 'SYSADMIN // 06',
+        accent: 'azure',
+        icon: 'ti-terminal',
+        title: 'Linux Sysadmin & Automation Practice',
+        summary: 'Managed permissions, sudo privileges, process monitoring, and wrote Python/Bash scripts for routine admin tasks.',
+        tags: ['Ubuntu', 'Python', 'Bash', 'User Management'],
+        problem: 'Linux mail and infrastructure servers require strict privilege hygiene, rapid log inspection, and automated health checks.',
+        steps: [
+          'Configured least-privilege user accounts, group ownership, file permissions (chmod/chown), and scoped sudoers rules on Ubuntu.',
+          'Monitored CPU/memory processes, active network sockets, and authentication logs (/var/log/auth.log).',
+          'Wrote Python and Bash helper scripts to automate log parsing and repetitive system maintenance checks.'
+        ],
+        outcome: 'Directly reinforced daily administration of production Linux mail servers (Exim4/IceWarp) and SSH troubleshooting.'
+      }
+    ];
+
+    // Render Project Cards
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects() {
+      projectsGrid.innerHTML = labsData.map((lab, index) => {
+        const isCyan = lab.accent === 'cyan';
+        const borderClass = isCyan ? 'hover:border-cyberCyan/50' : 'bento-card-azure hover:border-azureBlue/50';
+        const iconColor = isCyan ? 'text-cyberCyan bg-cyberCyan/10 border-cyberCyan/25' : 'text-azureBlue bg-azureBlue/10 border-azureBlue/25';
+        const badgeColor = isCyan ? 'text-cyberCyan' : 'text-azureBlue';
+
+        return `
+          <article class="bento-card ${borderClass} rounded-2xl p-5 sm:p-6 flex flex-col justify-between group cursor-pointer" data-lab-index="${index}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-10 h-10 rounded-xl border ${iconColor} flex items-center justify-center">
+                  <i class="ti ${lab.icon} text-xl"></i>
+                </div>
+                <span class="font-mono text-[10px] tracking-widest ${badgeColor}">${lab.badge}</span>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-bold text-textMain group-hover:text-cyberCyan transition-colors mb-2">
+                ${lab.title}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-textMuted leading-relaxed mb-4">
+                ${lab.summary}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${lab.tags.map(tag => `
+                  <span class="px-2 py-0.5 rounded bg-obsidian border border-white/10 font-mono text-[10px] text-textMuted">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <button type="button" class="w-full py-2 px-3 rounded-xl bg-white/5 group-hover:bg-cyberCyan/15 border border-white/10 group-hover:border-cyberCyan/40 font-mono text-xs text-textMain group-hover:text-cyberCyan flex items-center justify-between transition-all cursor-pointer">
+                <span>Inspect Architecture</span>
+                <i class="ti ti-arrow-up-right text-base"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    renderProjects();
+
+    // Filterable Skills Logic
+    const filterTabs = document.querySelectorAll('.skill-tab');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const selected = tab.getAttribute('data-filter');
+
+        // Update active tab styles
+        filterTabs.forEach(t => {
+          t.classList.remove('active', 'border-cyberCyan', 'bg-cyberCyan/15', 'text-cyberCyan');
+          t.classList.add('border-white/10', 'bg-slateCard', 'text-textMuted');
+        });
+        tab.classList.add('active', 'border-cyberCyan', 'bg-cyberCyan/15', 'text-cyberCyan');
+        tab.classList.remove('border-white/10', 'bg-slateCard', 'text-textMuted');
+
+        // Filter cards
+        skillCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal Inspector Logic
+    const modal = document.getElementById('lab-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const closeModalFooterBtn = document.getElementById('close-modal-footer-btn');
+
+    function openLabModal(lab) {
+      document.getElementById('modal-badge').textContent = lab.badge;
+      document.getElementById('modal-title').textContent = lab.title;
+      document.getElementById('modal-problem').textContent = lab.problem;
+      document.getElementById('modal-outcome').textContent = lab.outcome;
+
+      document.getElementById('modal-tags').innerHTML = lab.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-md bg-obsidian border border-white/10 font-mono text-[11px] text-cyberCyan">${tag}</span>
+      `).join('');
+
+      document.getElementById('modal-steps').innerHTML = lab.steps.map(step => `
+        <li class="flex items-start gap-2">
+          <i class="ti ti-check text-cyberCyan shrink-0 mt-1"></i>
+          <span>${step}</span>
+        </li>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLabModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    projectsGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-lab-index]');
+      if (card) {
+        const index = Number(card.getAttribute('data-lab-index'));
+        openLabModal(labsData[index]);
+      }
+    });
+
+    closeModalBtn.addEventListener('click', closeLabModal);
+    closeModalFooterBtn.addEventListener('click', closeLabModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeLabModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeLabModal();
+      }
+    });
+
+    // Copy Email with Toast Feedback (iframe-safe fallback)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+
+    function showToast(msg) {
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'nsurendar001@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied nsurendar001@gmail.com to clipboard!');
+      } catch (err) {
+        showToast('Email: nsurendar001@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
 </body>
 </html>
